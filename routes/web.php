@@ -1,4 +1,7 @@
 <?php
+use App\Http\Controllers\ArchiveController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LetterTypeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -16,7 +19,13 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::view('/', 'beranda');
+    Route::get('/', DashboardController::class);
+    Route::resource('arsip', ArchiveController::class)->names('archives')->parameters(['arsip' => 'archive']);
+    Route::get('/arsip/{archive}/preview', [ArchiveController::class, 'preview'])->name('archives.preview');
+    Route::get('/arsip/{archive}/unduh', [ArchiveController::class, 'download'])->name('archives.download');
+    Route::resource('jenis-surat', LetterTypeController::class)->only(['index', 'store', 'update', 'destroy'])
+        ->names('types')->parameters(['jenis-surat' => 'type'])->middleware('can:manage');
+
     Route::post('/logout', function (Request $request) {
         Auth::logout();
         $request->session()->invalidate();

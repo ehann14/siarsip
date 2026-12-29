@@ -1,1 +1,19 @@
 import './bootstrap';
+import { createIcons, LayoutDashboard, LogOut, Menu, Archive, Tags } from 'lucide';
+
+createIcons({ icons: { LayoutDashboard, LogOut, Menu, Archive, Tags } });
+
+const sidebar = document.getElementById('sidebar');
+const toggle = document.getElementById('menu-toggle');
+toggle?.addEventListener('click', () => {
+    const tertutup = sidebar.classList.toggle('-translate-x-full');
+    toggle.setAttribute('aria-expanded', String(!tertutup));
+});
+
+document.addEventListener('submit', (e) => {
+    const pesan = e.target.dataset.confirm;
+    if (pesan && !window.confirm(pesan)) return e.preventDefault();
+    if (e.submitter) setTimeout(() => (e.submitter.disabled = true));
+});
+
+setTimeout(() => document.getElementById('toast')?.remove(), 4000);
