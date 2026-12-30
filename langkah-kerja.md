@@ -509,16 +509,6 @@ PHASE 9 — TESTING & SECURITY
 - Periksa keamanan file.
 - Perbaiki seluruh bug yang ditemukan.
 
-PHASE 10 — DEPLOYMENT
-- Konfigurasi Apache.
-- Konfigurasi server lokal.
-- Konfigurasi IP.
-- Konfigurasi HTTPS lokal.
-- Konfigurasi storage.
-- Dokumentasi instalasi.
-- Dokumentasi penggunaan.
-- Dokumentasi backup dan restore.
-
 # 11. STANDAR KUALITAS
 
 Ikuti standar berikut:
