@@ -38,6 +38,8 @@ class ArchiveController extends Controller
 
     public function create() { return $this->form(new Archive); }
 
+    public function scan() { return view('archives.scan', ['archive' => new Archive, 'types' => LetterType::orderBy('name')->get()]); }
+
     public function edit(Archive $archive)
     {
         Gate::authorize('manage');
@@ -94,6 +96,10 @@ class ArchiveController extends Controller
             $archive->save();
             $this->log($archive, $action);
         });
+        if ($r->expectsJson()) {
+            session()->flash('success', 'Arsip disimpan.');
+            return response()->json(['url' => route('archives.show', $archive)]);
+        }
         return redirect()->route('archives.show', $archive)->with('success', 'Arsip disimpan.');
     }
 

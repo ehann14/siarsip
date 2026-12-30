@@ -20,6 +20,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/', DashboardController::class);
+    Route::get('/pindai', [ArchiveController::class, 'scan'])->name('archives.scan');
     Route::resource('arsip', ArchiveController::class)->names('archives')->parameters(['arsip' => 'archive']);
     Route::get('/arsip/{archive}/preview', [ArchiveController::class, 'preview'])->name('archives.preview');
     Route::get('/arsip/{archive}/unduh', [ArchiveController::class, 'download'])->name('archives.download');
