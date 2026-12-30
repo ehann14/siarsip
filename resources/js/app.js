@@ -7,9 +7,18 @@ if (document.getElementById('export-pdf')) import('./report');
 
 const sidebar = document.getElementById('sidebar');
 const toggle = document.getElementById('menu-toggle');
-toggle?.addEventListener('click', () => {
-    const tertutup = sidebar.classList.toggle('-translate-x-full');
-    toggle.setAttribute('aria-expanded', String(!tertutup));
+const backdrop = document.getElementById('backdrop');
+
+const setMenu = (buka) => {
+    sidebar.classList.toggle('-translate-x-full', !buka);
+    backdrop.classList.toggle('hidden', !buka);
+    toggle.setAttribute('aria-expanded', String(buka));
+};
+
+toggle?.addEventListener('click', () => setMenu(sidebar.classList.contains('-translate-x-full')));
+backdrop?.addEventListener('click', () => setMenu(false));
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle) setMenu(false);
 });
 
 document.addEventListener('submit', (e) => {

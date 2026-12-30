@@ -4,11 +4,63 @@
 @source '../js';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
+/* Warna diambil dari logo SIARSIP */
+@theme {
+    --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    --color-navy: #0b2367;
+    --color-brand: #0a4fd1;
+    --color-sky: #e8f0fe;
+    --color-gold: #ffb81c;
+    --color-ink: #172036;
+    --color-muted: #5b6785;
+    --color-line: #dbe3f2;
+    --color-paper: #f3f6fc;
+}
+
 @layer base {
-    input, select, textarea { border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 10px; background: #fff; max-width: 100%; }
+    body { background: var(--color-paper); color: var(--color-ink); }
+    h1 { color: var(--color-navy); letter-spacing: -0.01em; }
+    h2 { color: var(--color-navy); }
+    label { font-size: 0.875rem; font-weight: 600; }
+    input:not([type='checkbox'], [type='file']), select, textarea {
+        margin-top: 4px; min-height: 40px; max-width: 100%; padding: 8px 12px;
+        border: 1px solid #c5d0e8; border-radius: 8px; background: #fff; font-weight: 400;
+    }
+    input[type='file'] {
+        margin-top: 4px; max-width: 100%; padding: 12px; font-weight: 400;
+        border: 1px dashed #9db2e0; border-radius: 8px; background: var(--color-paper);
+    }
+    input[type='checkbox'] { accent-color: var(--color-brand); margin-right: 6px; }
+    :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
 }
+
 @layer components {
-    .btn { display: inline-block; border-radius: 6px; padding: 8px 14px; background: #1E40AF; color: #fff; cursor: pointer; }
-    .btn:disabled { opacity: .6; }
-    .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 16px; }
+    .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 40px; padding: 8px 16px; border-radius: 8px;
+        background: var(--color-brand); color: #fff; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: var(--color-navy); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .card {
+        background: #fff; border: 1px solid var(--color-line); border-radius: 12px; padding: 20px;
+        box-shadow: 0 1px 2px rgb(11 35 103 / 0.05);
+    }
+    .nav-link {
+        display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+        border-radius: 8px; font-size: 0.9rem; font-weight: 500; color: #3a4666;
+    }
+    .nav-link:hover { background: var(--color-sky); color: var(--color-navy); }
+    .nav-link[aria-current='page'] {
+        background: var(--color-navy); color: #fff; box-shadow: inset 4px 0 0 var(--color-gold);
+    }
 }
+
+/* Tabel: di luar layer agar jarak semua sel seragam */
+.card table { border-collapse: collapse; }
+.card th, .card td { padding: 12px; vertical-align: middle; }
+.card thead th {
+    background: var(--color-sky); color: var(--color-navy); font-weight: 600; white-space: nowrap;
+}
+.card tbody tr:hover { background: #f7f9fe; }
+.card td[colspan] { padding: 40px 12px; }

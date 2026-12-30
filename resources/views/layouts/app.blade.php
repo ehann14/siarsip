@@ -4,13 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') | SIARSIP</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#F8FAFC] text-[#1E293B]">
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-20 w-60 -translate-x-full bg-[#0F172A] p-4 text-white transition-transform lg:translate-x-0">
-        <p class="text-xl font-bold">SIARSIP</p>
-        <p class="mb-6 text-sm text-slate-400">Arsip Digital Kelurahan</p>
-        <nav class="space-y-1">
+<body>
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col overflow-y-auto border-r border-line bg-white p-4 transition-transform lg:translate-x-0">
+        <a href="{{ url('/') }}" class="mb-5 flex items-center gap-3 border-b border-line pb-4">
+            <img src="{{ asset('images/logo.png') }}" alt="" class="size-14 shrink-0">
+            <span>
+                <span class="block text-xl font-extrabold text-navy">SIARSIP</span>
+                <span class="block text-xs text-muted">Arsip Digital Kelurahan</span>
+            </span>
+        </a>
+        <nav class="space-y-1" aria-label="Menu utama">
             @php($menu = [['/', '/', 'layout-dashboard', 'Dashboard'], ['arsip', 'arsip*', 'archive', 'Arsip'], ['pindai', 'pindai', 'camera', 'Scan Dokumen']])
             @can('manage-types') @php($menu[] = ['jenis-surat', 'jenis-surat*', 'tags', 'Jenis Surat']) @endcan
             @can('manage') @php($menu[] = ['laporan', 'laporan*', 'file-text', 'Laporan']) @endcan
@@ -18,28 +24,34 @@
             @can('manage-users') @php($menu[] = ['pengguna', 'pengguna*', 'users', 'Pengguna']) @endcan
             @can('manage-users') @php($menu[] = ['backup', 'backup*', 'database-backup', 'Backup']) @endcan
             @foreach ($menu as [$url, $pattern, $icon, $label])
-                <a href="{{ url($url) }}" class="flex items-center gap-3 rounded px-3 py-2 {{ request()->is($pattern) ? 'bg-[#1E40AF]' : '' }}">
+                <a href="{{ url($url) }}" class="nav-link" @if (request()->is($pattern)) aria-current="page" @endif>
                     <i data-lucide="{{ $icon }}" class="size-5"></i> {{ $label }}
                 </a>
             @endforeach
         </nav>
     </aside>
-    <div class="lg:pl-60">
-        <header class="flex items-center gap-3 border-b border-[#E2E8F0] bg-white px-4 py-3">
-            <button id="menu-toggle" type="button" class="relative z-30 rounded bg-white p-2 lg:hidden" aria-label="Buka atau tutup menu" aria-expanded="false">
+    <div id="backdrop" class="fixed inset-0 z-30 hidden bg-navy/40 lg:hidden"></div>
+
+    <div class="lg:pl-64">
+        <header class="sticky top-0 z-20 flex items-center gap-3 border-b border-line bg-white px-4 py-3 lg:px-8">
+            <button id="menu-toggle" type="button" class="rounded-lg border border-line p-2 lg:hidden" aria-label="Buka menu" aria-expanded="false">
                 <i data-lucide="menu" class="size-5"></i>
             </button>
-            <p class="ml-auto text-right text-sm font-medium">{{ auth()->user()->name }}</p>
-            <form method="post" action="{{ url('/logout') }}">
-                @csrf
-                <button class="flex items-center gap-2 rounded border border-[#E2E8F0] px-3 py-2 text-sm">
-                    <i data-lucide="log-out" class="size-4"></i> Keluar
-                </button>
-            </form>
+            <img src="{{ asset('images/logo.png') }}" alt="SIARSIP" class="size-9 lg:hidden">
+            <div class="ml-auto flex items-center gap-3">
+                <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sky font-bold text-navy" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                <p class="hidden text-sm font-semibold sm:block">{{ auth()->user()->name }}</p>
+                <form method="post" action="{{ url('/logout') }}">
+                    @csrf
+                    <button class="flex cursor-pointer items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-medium hover:bg-sky">
+                        <i data-lucide="log-out" class="size-4"></i> Keluar
+                    </button>
+                </form>
+            </div>
         </header>
-        <main class="p-4 lg:p-8">
+        <main class="mx-auto max-w-7xl p-4 lg:p-8">
             @if ($errors->any())
-                <div role="alert" class="mb-4 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+                <div role="alert" class="mb-4 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800">
                     @foreach ($errors->all() as $error) <p>{{ $error }}</p> @endforeach
                 </div>
             @endif
@@ -47,7 +59,7 @@
         </main>
     </div>
     @if (session('success'))
-        <p id="toast" role="status" class="fixed right-4 bottom-4 z-40 rounded bg-green-700 px-4 py-3 text-white">{{ session('success') }}</p>
+        <p id="toast" role="status" class="fixed right-4 bottom-4 z-50 rounded-lg bg-green-700 px-4 py-3 font-medium text-white shadow-lg">{{ session('success') }}</p>
     @endif
 </body>
 </html>
