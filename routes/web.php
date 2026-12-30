@@ -1,6 +1,7 @@
 <?php
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\ArchiveController;
+use App\Http\Controllers\BackupController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LetterTypeController;
 use App\Http\Controllers\ReportController;
@@ -40,6 +41,11 @@ Route::middleware('auth')->group(function () {
         Route::post('/pengguna/izin-kategori', [UserController::class, 'typePermission'])->name('users.type-permission');
         Route::resource('pengguna', UserController::class)->except('show')
             ->names('users')->parameters(['pengguna' => 'user']);
+
+        Route::get('/backup', [BackupController::class, 'index'])->name('backups.index');
+        Route::post('/backup', [BackupController::class, 'store'])->name('backups.store');
+        Route::get('/backup/{name}', [BackupController::class, 'download'])
+            ->where('name', 'backup-[0-9]{8}-[0-9]{6}-[a-z0-9]{4}\.zip')->name('backups.download');
     });
 
     Route::post('/logout', function (Request $request) {

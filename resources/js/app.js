@@ -1,7 +1,7 @@
 import './bootstrap';
-import { createIcons, LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users, FileText, History } from 'lucide';
+import { createIcons, LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users, FileText, History, DatabaseBackup } from 'lucide';
 
-createIcons({ icons: { LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users, FileText, History } });
+createIcons({ icons: { LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users, FileText, History, DatabaseBackup } });
 if (document.getElementById('scanner')) import('./scanner');
 if (document.getElementById('export-pdf')) import('./report');
 

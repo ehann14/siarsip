@@ -16,6 +16,7 @@
             @can('manage') @php($menu[] = ['laporan', 'laporan*', 'file-text', 'Laporan']) @endcan
             @can('view-logs') @php($menu[] = ['log-aktivitas', 'log-aktivitas', 'history', 'Log Aktivitas']) @endcan
             @can('manage-users') @php($menu[] = ['pengguna', 'pengguna*', 'users', 'Pengguna']) @endcan
+            @can('manage-users') @php($menu[] = ['backup', 'backup*', 'database-backup', 'Backup']) @endcan
             @foreach ($menu as [$url, $pattern, $icon, $label])
                 <a href="{{ url($url) }}" class="flex items-center gap-3 rounded px-3 py-2 {{ request()->is($pattern) ? 'bg-[#1E40AF]' : '' }}">
                     <i data-lucide="{{ $icon }}" class="size-5"></i> {{ $label }}
