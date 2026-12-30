@@ -7,7 +7,9 @@ class DashboardController extends Controller
 {
     public function __invoke()
     {
-        $archives = fn () => DB::table('archives')->whereNull('archives.deleted_at');
+        $user = auth()->user();
+        $archives = fn () => DB::table('archives')->whereNull('archives.deleted_at')
+            ->when(! $user->isAdmin(), fn ($q) => $q->where('archives.uploaded_by', $user->id));
         $withType = fn () => $archives()->join('letter_types', 'letter_types.id', '=', 'archives.letter_type_id');
 
         $monthly = [];
@@ -31,6 +33,7 @@ class DashboardController extends Controller
                 ->groupBy('letter_types.name')->orderByDesc('total')->get(),
             'activities' => DB::table('archive_activity_logs as l')
                 ->leftJoin('users', 'users.id', '=', 'l.user_id')
+                ->when(! $user->isAdmin(), fn ($q) => $q->where('l.user_id', $user->id))
                 ->select('users.name', 'l.action', 'l.created_at')
                 ->orderByDesc('l.created_at')->limit(5)->get(),
         ]);

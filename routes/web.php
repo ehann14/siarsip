@@ -2,6 +2,7 @@
 use App\Http\Controllers\ArchiveController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LetterTypeController;
+use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -25,7 +26,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/arsip/{archive}/preview', [ArchiveController::class, 'preview'])->name('archives.preview');
     Route::get('/arsip/{archive}/unduh', [ArchiveController::class, 'download'])->name('archives.download');
     Route::resource('jenis-surat', LetterTypeController::class)->only(['index', 'store', 'update', 'destroy'])
-        ->names('types')->parameters(['jenis-surat' => 'type'])->middleware('can:manage');
+        ->names('types')->parameters(['jenis-surat' => 'type'])->middleware('can:manage-types');
+
+    Route::middleware('can:manage-users')->group(function () {
+        Route::post('/pengguna/izin-kategori', [UserController::class, 'typePermission'])->name('users.type-permission');
+        Route::resource('pengguna', UserController::class)->except('show')
+            ->names('users')->parameters(['pengguna' => 'user']);
+    });
 
     Route::post('/logout', function (Request $request) {
         Auth::logout();

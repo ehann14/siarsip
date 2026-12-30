@@ -20,7 +20,7 @@ class ArchiveController extends Controller
         ]);
         [$column, $direction] = ['latest' => ['created_at', 'desc'], 'oldest' => ['created_at', 'asc'], 'name' => ['applicant_name', 'asc']][$f['sort'] ?? 'latest'];
 
-        $archives = Archive::with('type')
+        $archives = Archive::with('type')->visibleTo($r->user())
             ->when($f['q'] ?? null, fn ($query, $q) => $query->where(function ($w) use ($q) {
                 foreach (['letter_number', 'registration_number', 'applicant_name', 'description'] as $c) {
                     $w->orWhere($c, 'like', "%$q%");
@@ -52,6 +52,7 @@ class ArchiveController extends Controller
 
     public function show(Archive $archive)
     {
+        Gate::authorize('view', $archive);
         $logs = DB::table('archive_activity_logs as l')->leftJoin('users', 'users.id', '=', 'l.user_id')
             ->where('archive_id', $archive->id)->orderByDesc('l.id')->get(['users.name', 'l.action', 'l.created_at']);
         return view('archives.show', compact('archive', 'logs'));
@@ -59,11 +60,13 @@ class ArchiveController extends Controller
 
     public function preview(Archive $archive)
     {
+        Gate::authorize('view', $archive);
         return Storage::disk('local')->response($archive->file_path, null, ['X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, no-store']);
     }
 
     public function download(Archive $archive)
     {
+        Gate::authorize('view', $archive);
         abort_unless(Storage::disk('local')->exists($archive->file_path), 404);
         $this->log($archive, 'Mengunduh arsip');
         return Storage::disk('local')->download($archive->file_path, 'arsip-'.$archive->id.'.'.pathinfo($archive->file_path, PATHINFO_EXTENSION));

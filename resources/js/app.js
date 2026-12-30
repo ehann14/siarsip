@@ -1,7 +1,7 @@
 import './bootstrap';
-import { createIcons, LayoutDashboard, LogOut, Menu, Archive, Tags, Camera } from 'lucide';
+import { createIcons, LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users } from 'lucide';
 
-createIcons({ icons: { LayoutDashboard, LogOut, Menu, Archive, Tags, Camera } });
+createIcons({ icons: { LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users } });
 if (document.getElementById('scanner')) import('./scanner');
 
 const sidebar = document.getElementById('sidebar');

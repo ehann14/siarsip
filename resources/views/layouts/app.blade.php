@@ -12,7 +12,8 @@
         <p class="mb-6 text-sm text-slate-400">Arsip Digital Kelurahan</p>
         <nav class="space-y-1">
             @php($menu = [['/', '/', 'layout-dashboard', 'Dashboard'], ['arsip', 'arsip*', 'archive', 'Arsip'], ['pindai', 'pindai', 'camera', 'Scan Dokumen']])
-            @can('manage') @php($menu[] = ['jenis-surat', 'jenis-surat*', 'tags', 'Jenis Surat']) @endcan
+            @can('manage-types') @php($menu[] = ['jenis-surat', 'jenis-surat*', 'tags', 'Jenis Surat']) @endcan
+            @can('manage-users') @php($menu[] = ['pengguna', 'pengguna*', 'users', 'Pengguna']) @endcan
             @foreach ($menu as [$url, $pattern, $icon, $label])
                 <a href="{{ url($url) }}" class="flex items-center gap-3 rounded px-3 py-2 {{ request()->is($pattern) ? 'bg-[#1E40AF]' : '' }}">
                     <i data-lucide="{{ $icon }}" class="size-5"></i> {{ $label }}
@@ -46,4 +47,4 @@
         <p id="toast" role="status" class="fixed right-4 bottom-4 z-40 rounded bg-green-700 px-4 py-3 text-white">{{ session('success') }}</p>
     @endif
 </body>
-</html> 
+</html>
