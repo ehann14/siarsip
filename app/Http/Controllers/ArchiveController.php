@@ -61,6 +61,7 @@ class ArchiveController extends Controller
     public function preview(Archive $archive)
     {
         Gate::authorize('view', $archive);
+        abort_unless(Storage::disk('local')->exists($archive->file_path), 404);
         return Storage::disk('local')->response($archive->file_path, null, ['X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, no-store']);
     }
 
