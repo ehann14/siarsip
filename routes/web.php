@@ -1,7 +1,9 @@
 <?php
+use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\ArchiveController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LetterTypeController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -27,6 +29,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/arsip/{archive}/unduh', [ArchiveController::class, 'download'])->name('archives.download');
     Route::resource('jenis-surat', LetterTypeController::class)->only(['index', 'store', 'update', 'destroy'])
         ->names('types')->parameters(['jenis-surat' => 'type'])->middleware('can:manage-types');
+
+    Route::middleware('can:manage')->group(function () {
+        Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/laporan/excel', [ReportController::class, 'csv'])->name('reports.csv');
+    });
+    Route::get('/log-aktivitas', ActivityLogController::class)->middleware('can:view-logs')->name('logs.index');
 
     Route::middleware('can:manage-users')->group(function () {
         Route::post('/pengguna/izin-kategori', [UserController::class, 'typePermission'])->name('users.type-permission');

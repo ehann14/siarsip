@@ -13,6 +13,8 @@
         <nav class="space-y-1">
             @php($menu = [['/', '/', 'layout-dashboard', 'Dashboard'], ['arsip', 'arsip*', 'archive', 'Arsip'], ['pindai', 'pindai', 'camera', 'Scan Dokumen']])
             @can('manage-types') @php($menu[] = ['jenis-surat', 'jenis-surat*', 'tags', 'Jenis Surat']) @endcan
+            @can('manage') @php($menu[] = ['laporan', 'laporan*', 'file-text', 'Laporan']) @endcan
+            @can('view-logs') @php($menu[] = ['log-aktivitas', 'log-aktivitas', 'history', 'Log Aktivitas']) @endcan
             @can('manage-users') @php($menu[] = ['pengguna', 'pengguna*', 'users', 'Pengguna']) @endcan
             @foreach ($menu as [$url, $pattern, $icon, $label])
                 <a href="{{ url($url) }}" class="flex items-center gap-3 rounded px-3 py-2 {{ request()->is($pattern) ? 'bg-[#1E40AF]' : '' }}">

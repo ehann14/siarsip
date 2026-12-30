@@ -1,8 +1,9 @@
 import './bootstrap';
-import { createIcons, LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users } from 'lucide';
+import { createIcons, LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users, FileText, History } from 'lucide';
 
-createIcons({ icons: { LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users } });
+createIcons({ icons: { LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users, FileText, History } });
 if (document.getElementById('scanner')) import('./scanner');
+if (document.getElementById('export-pdf')) import('./report');
 
 const sidebar = document.getElementById('sidebar');
 const toggle = document.getElementById('menu-toggle');

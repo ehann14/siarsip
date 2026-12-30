@@ -33,6 +33,7 @@ class DashboardController extends Controller
                 ->groupBy('letter_types.name')->orderByDesc('total')->get(),
             'activities' => DB::table('archive_activity_logs as l')
                 ->leftJoin('users', 'users.id', '=', 'l.user_id')
+                ->whereNotNull('l.archive_id')
                 ->when(! $user->isAdmin(), fn ($q) => $q->where('l.user_id', $user->id))
                 ->select('users.name', 'l.action', 'l.created_at')
                 ->orderByDesc('l.created_at')->limit(5)->get(),
