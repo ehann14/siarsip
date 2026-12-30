@@ -49,6 +49,7 @@ button:hover{background:#0b2367}
     <img src="{{ asset('images/logo.png') }}" alt="Logo SIARSIP">
     <h1>SIARSIP</h1>
     <p>Arsip Digital Kelurahan</p>
+    <div style="margin-top:16px">@include('partials.jam')</div>
   </div>
   <form method="post" action="{{ url('/login') }}">
     @csrf

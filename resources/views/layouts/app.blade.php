@@ -39,8 +39,10 @@
                 <i data-lucide="menu" class="size-5"></i>
             </button>
             <img src="{{ asset('images/logo.png') }}" alt="SIARSIP" class="logo size-9 lg:hidden">
-            <div class="ml-auto flex items-center gap-3">
-                <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sky font-bold text-heading" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+            <div class="ml-auto flex items-center gap-2 sm:gap-3">
+                {{-- Dashboard sudah punya jam besar --}}
+                @unless (request()->is('/'))<div>@include('partials.jam')</div>@endunless
+                <span class="hidden size-9 shrink-0 sm:grid place-items-center rounded-full bg-sky font-bold text-heading" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
                 <p class="hidden text-sm font-semibold sm:block">{{ auth()->user()->name }}</p>
                 <button id="tema-toggle" type="button" class="cursor-pointer rounded-lg border border-line p-2 hover:bg-sky" aria-label="Ganti mode terang atau gelap" title="Mode terang / gelap">
                     <i data-lucide="moon" class="size-5 dark:hidden"></i>
