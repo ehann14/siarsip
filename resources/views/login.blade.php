@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masuk | SIARSIP</title>
 <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+@include('partials.tema')
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:#f3f6fc;color:#172036;font-family:'Segoe UI',system-ui,sans-serif}
@@ -27,9 +28,22 @@ button:hover{background:#0b2367}
   .merek img{width:220px;height:220px}
   form{padding:56px 44px}
 }
+.tema{position:fixed;top:16px;right:16px;width:auto;padding:8px 14px;background:#fff;color:#0b2367;border:1px solid #dbe3f2}
+.tema:hover{background:#e8f0fe}
+.dark{color-scheme:dark}
+.dark body{background:#0b1020;color:#d8deee}
+.dark .kotak{background:#131a2e;border-color:#27324f}
+.dark .merek{background:#1d2947}
+.dark .merek img{background:#fff;border-radius:24px;padding:10px}
+.dark h1,.dark h2{color:#e6edff}
+.dark .merek p{color:#9aa6c4}
+.dark input{background:#0b1020;color:#d8deee;border-color:#3a476b}
+.dark .tema{background:#131a2e;color:#e6edff;border-color:#3a476b}
+.dark .galat{background:#3b1418;border-color:#7f1d1d;color:#fecaca}
 </style>
 </head>
 <body>
+<button type="button" class="tema" id="tema-toggle">Ganti mode</button>
 <main class="kotak">
   <div class="merek">
     <img src="{{ asset('images/logo.png') }}" alt="Logo SIARSIP">
@@ -45,5 +59,11 @@ button:hover{background:#0b2367}
     <button>Masuk</button>
   </form>
 </main>
+<script>
+document.getElementById('tema-toggle').addEventListener('click', () => {
+    const gelap = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('tema', gelap ? 'gelap' : 'terang'); } catch {}
+});
+</script>
 </body>
 </html>

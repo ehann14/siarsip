@@ -1,9 +1,19 @@
 import { jsPDF } from 'jspdf';
+import { olah } from './scan-filter';
 
 const $ = (id) => document.getElementById(id);
 const video = $('video'), canvas = $('canvas'), ctx = canvas.getContext('2d');
 const pages = [];
 let stream, facing = 'environment', active = -1, area = null, start = null, saved = false;
+
+// Hasil olahan disimpan agar tidak dihitung ulang setiap menggambar
+const cache = new WeakMap();
+function hasil(page) {
+    const mode = $('mode').value;
+    let simpan = cache.get(page);
+    if (simpan?.mode !== mode) cache.set(page, (simpan = { mode, canvas: olah(page, mode) }));
+    return simpan.canvas;
+}
 
 const status = (text) => ($('cam-status').textContent = text);
 
@@ -40,7 +50,7 @@ function draw() {
     const page = pages[active];
     canvas.width = page.width;
     canvas.height = page.height;
-    ctx.drawImage(page, 0, 0);
+    ctx.drawImage(hasil(page), 0, 0);
     if (area) {
         ctx.strokeStyle = '#3B82F6';
         ctx.lineWidth = Math.max(3, page.width / 200);
@@ -71,7 +81,7 @@ function list() {
     $('pages').replaceChildren(...pages.map((page, i) => {
         const li = document.createElement('li');
         li.className = `border p-1 text-center text-sm ${i === active ? 'border-[#1E40AF]' : 'border-[#E2E8F0]'}`;
-        const img = Object.assign(new Image(), { src: page.toDataURL('image/jpeg', 0.4), alt: `Halaman ${i + 1}` });
+        const img = Object.assign(new Image(), { src: hasil(page).toDataURL('image/jpeg', 0.4), alt: `Halaman ${i + 1}` });
         img.onclick = () => select(i);
         li.append(img, `Hal. ${i + 1} `,
             button('↑', 'Naikkan', () => move(i, -1), i === 0),
@@ -97,6 +107,8 @@ $('pick').onchange = async (e) => {
     }
     e.target.value = '';
 };
+
+$('mode').onchange = () => { draw(); list(); };
 
 const point = (e) => {
     const r = canvas.getBoundingClientRect();
@@ -141,7 +153,7 @@ function makePdf() {
         const orientation = page.width > page.height ? 'l' : 'p';
         if (pdf) pdf.addPage(size, orientation);
         else pdf = new jsPDF({ unit: 'px', format: size, orientation, hotfixes: ['px_scaling'] });
-        pdf.addImage(page.toDataURL('image/jpeg', 0.8), 'JPEG', 0, 0, page.width, page.height);
+        pdf.addImage(hasil(page).toDataURL('image/jpeg', 0.75), 'JPEG', 0, 0, page.width, page.height);
     }
     return pdf.output('blob');
 }

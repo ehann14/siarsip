@@ -46,7 +46,7 @@
         <h2 class="mb-3 font-semibold">Ringkasan jenis surat</h2>
         @forelse ($categories as $row)
             <p class="flex justify-between gap-3 border-b border-line py-2 text-sm last:border-0">
-                <span>{{ $row->name }}</span><span class="rounded-full bg-sky px-3 font-semibold text-navy">{{ $row->total }}</span>
+                <span>{{ $row->name }}</span><span class="rounded-full bg-sky px-3 font-semibold text-heading">{{ $row->total }}</span>
             </p>
         @empty
             <p class="text-sm text-muted">Belum ada arsip. Mulai dengan tombol "Tambah arsip".</p>

@@ -1,7 +1,7 @@
 import './bootstrap';
-import { createIcons, LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users, FileText, History, DatabaseBackup } from 'lucide';
+import { createIcons, LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users, FileText, History, DatabaseBackup, Sun, Moon } from 'lucide';
 
-createIcons({ icons: { LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users, FileText, History, DatabaseBackup } });
+createIcons({ icons: { LayoutDashboard, LogOut, Menu, Archive, Tags, Camera, Users, FileText, History, DatabaseBackup, Sun, Moon } });
 if (document.getElementById('scanner')) import('./scanner');
 if (document.getElementById('export-pdf')) import('./report');
 
@@ -29,3 +29,8 @@ document.addEventListener('submit', (e) => {
 });
 
 setTimeout(() => document.getElementById('toast')?.remove(), 4000);
+
+document.getElementById('tema-toggle')?.addEventListener('click', () => {
+    const gelap = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('tema', gelap ? 'gelap' : 'terang'); } catch {}
+});

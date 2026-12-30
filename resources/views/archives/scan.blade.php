@@ -19,6 +19,14 @@
         <button type="button" class="btn" id="crop">Potong</button>
         <button type="button" class="btn" id="rotate">Putar 90°</button>
     </div>
+    <label class="block">Mode hasil scan (berlaku untuk semua halaman)
+        <select id="mode" class="w-full">
+            <option value="hitam-putih">Hitam-putih (teks jelas, file kecil)</option>
+            <option value="abu">Abu-abu</option>
+            <option value="tajam">Berwarna dipertajam</option>
+            <option value="asli" selected>Asli (tanpa olahan)</option>
+        </select>
+    </label>
     <ol id="pages" class="grid grid-cols-3 gap-2"></ol>
 </div>
 @include('archives._fields', ['scan' => true])
